@@ -21,6 +21,7 @@ button{cursor:pointer}
 header,nav,.pill,.consent{display:flex;align-items:center;justify-content:center;gap:2.2rem}
 header{position:absolute;inset:0 0 auto;height:14.4rem;color:var(--blue);font-size:2rem;z-index:2}
 header img{width:7.7rem}
+@media(min-width:701px){header img{width:3.85em;position:relative;top:.075em}}
 .menu{display:none}
 nav a:hover,.questions button:hover{color:var(--pink)}
 section{padding-inline:var(--edge);scroll-margin-top:3rem}
@@ -32,7 +33,7 @@ h1 span,li:before,.questions button:after{color:var(--blue)}
 .hero p{max-width:56rem;font-size:2.1rem;line-height:3rem;margin-top:.3rem}
 .art img{position:absolute}
 .art img:first-child{width:34rem;right:1rem;top:-2rem}
-.art img:nth-child(2){width:28.7rem;right:5.2rem;top:27.7rem}
+.art img:nth-child(2){width:28.7rem;right:5.2rem;top:calc(27.7rem + 12px)}
 .art img:nth-child(3){width:19.4rem;right:34.2rem;top:55.8rem}
 .art img:last-child{width:27.4rem;right:3.3rem;top:56rem}
 .pill,input[type=email]{border-radius:100px;min-height:5.6rem;width:100%;padding:1rem 2.4rem}
@@ -150,4 +151,8 @@ footer{display:flex;align-items:center;justify-content:space-between;border-top:
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
  *{transition:none!important}
+}
+
+@media(min-width:1024px){
+ .hero::before{content:"";position:absolute;pointer-events:none;left:-8rem;top:-20.8rem;width:52rem;height:54rem;background:url(stars.svg) left top/100% auto no-repeat}
 }
