@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#021c1b">
+<title>ЧОЙСИ — ассистент для принятия решений</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./script.js"></script>
+</head>
+<body id="home">
+<header>
+  <a href="#home" aria-label="ЧОЙСИ — Главная"><img src="assets/logo.svg" alt="ЧОЙСИ"></a>
+  <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Меню"><span aria-hidden="true"></span></button>
+  <nav id="navigation"><a href="#about">О нас</a><a href="#methods">Наши методики</a><a href="#faq">Вопросы</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>Не ищи готовых<br> ответов. Найди&nbsp;<span>свой</span></h1>
+  <img class="brand" src="assets/logo.svg" alt="ЧОЙСИ">
+  <p>Ассистент для принятия решений, который помогает лучше понимать себя и оставляет выбор за тобой</p>
+  <div class="art" aria-hidden="true">
+    <img src="assets/photo.webp" alt="">
+    <img src="assets/decision.webp" alt="">
+    <img src="assets/portrait.webp" alt="">
+    <img src="assets/practice.webp" alt="">
+  </div>
+  <a class="pill" href="#release">Узнать о запуске</a>
+</section>
+<section id="about">
+  <h2>О нас</h2>
+  <p>Чойси объединяет возможности искусственного интеллекта, практики саморефлексии и анализ личных ценностей. Ассистент помогает разобраться в сложной ситуации, сопоставить варианты и самостоятельно принять решение.</p>
+  <div class="features">
+    <article><img loading="lazy" src="assets/compare.webp" alt="Сравнение вариантов" width="404" height="358">
+      <h3>Конструктор решений</h3><p>Сопоставляй возможные варианты, объективные обстоятельства и личные приоритеты.</p></article>
+    <article><img loading="lazy" src="assets/reflection.webp" alt="Практика «Посмотрите со стороны»" width="404" height="358">
+      <h3>Саморефлексия</h3><p>Осмысляй свои мысли, переживания и предыдущий опыт.</p></article>
+    <article><img loading="lazy" src="assets/values.webp" alt="Личные ценности" width="404" height="358">
+      <h3>Карта личности</h3><p>Лучше понимай свои ценности и потребности.</p></article>
+  </div>
+</section>
+<section id="methods">
+  <h2>Наши методики</h2>
+  <p>В основе ЧОЙСИ лежат исследования в области психологии, саморефлексии и принятия решений.</p>
+  <ol>
+    <li><h3>Снижение эмоционального градуса</h3>Возможность взглянуть на ситуацию со стороны и рассмотреть её с другой позиции.</li>
+    <li><h3>Проясняющие вопросы</h3>Осмысление собственных желаний, потребностей и мотивов.</li>
+    <li><h3>Теория базовых ценностей</h3>Понимание личных приоритетов и противоречий между ними.</li>
+    <li><h3>Анализ убеждений</h3>Отделение фактов от предположений и субъективных интерпретаций.</li>
+    <li><h3>Работа с руминацией</h3>Распознавание повторяющихся непродуктивных размышлений и переход от сомнений к действиям.</li>
+  </ol>
+  <img loading="lazy" src="assets/photo.webp" width="721" height="634" alt="">
+</section>
+<section id="faq">
+  <h2>Вопросы</h2>
+  <div class="questions">
+    <button aria-expanded="false" aria-controls="answer0">Как работает ЧОЙСИ?</button>
+    <div id="answer0" aria-hidden="true"><p>Ты описываешь ситуацию, а ассистент помогает сопоставить возможные варианты, объективные обстоятельства и личные ценности. При необходимости он предлагает практики саморефлексии, которые помогают разобраться в себе и самостоятельно принять решение.</p></div>
+    <button aria-expanded="false" aria-controls="answer1">Принимает ли ассистент решения за меня?</button>
+    <div id="answer1" aria-hidden="true"><p>Нет. ЧОЙСИ помогает осмыслить ситуацию и лучше понять себя. Окончательный выбор всегда остаётся за тобой.</p></div>
+    <button aria-expanded="false" aria-controls="answer2">Заменяет ли ЧОЙСИ психолога?</button>
+    <div id="answer2" aria-hidden="true"><p>ЧОЙСИ — инструмент самопознания и самостоятельной рефлексии. Он не заменяет профессиональную психологическую или медицинскую помощь.</p></div>
+    <button aria-expanded="false" aria-controls="answer3">Можно ли будет пользоваться приложением бесплатно?</button>
+    <div id="answer3" aria-hidden="true"><p>Планируется бесплатный доступ к базовым функциям и ограниченному количеству разборов решений. Расширенные возможности будут доступны по подписке.</p></div>
+    <button aria-expanded="false" aria-controls="answer4">Когда состоится релиз?</button>
+    <div id="answer4" aria-hidden="true"><p>Сейчас ЧОЙСИ находится на этапе разработки. Оставь свою электронную почту, и мы сообщим тебе о запуске приложения.</p></div>
+  </div>
+</section>
+<section id="release">
+  <h2>Анонс релиза</h2>
+  <p>Оставь свою электронную почту, чтобы узнать о запуске ЧОЙСИ</p>
+  <form method="post" novalidate>
+    <input type="email" name="email" required autocomplete="email" placeholder="Твой e-mail" aria-label="Твой e-mail" aria-describedby="status">
+    <button class="pill" disabled>Хочу узнать о релизе</button>
+    <div class="consent"><input type="checkbox" name="consent" id="consent" required>
+    <div><label for="consent">Соглашаюсь на обработку персональных данных и получение анонса.</label></div></div>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <span>© 2026 ЧОЙСИ.</span>
+  <a class="telegram" href="https://t.me/+ncLD6Wf1ZpVlM2Qy" target="_blank" rel="noopener noreferrer" aria-label="Канал ЧОЙСИ в Telegram (откроется в новой вкладке)">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="currentColor"/>
+      <path fill="var(--bg)" d="M6.7 15.5 23 9c1-.4 1.5.1 1.3 1.3l-2.7 12.9c-.2 1-.9 1.2-1.7.7l-6.3-4.7c-.6-.5-.5-.9.1-1.5l6.5-6c.3-.3.1-.5-.3-.3l-9.2 5.9c-.4.2-.8.2-1.3.1l-2.7-.9q-1.3-.5 0-1Z"/>
+    </svg>
+  </a>
+</footer>
+</body>
+</html>
