@@ -65,6 +65,7 @@ form.onsubmit = async event => {
     const result = await response.json();
     if (result.errors || result.ok === false) throw new Error();
     form.reset();
+    trackGoal("email_submit");
     message.className = 'success';
     message.textContent = 'Спасибо! Сообщим тебе, когда ЧОЙСИ станет доступен';
   } catch {
@@ -75,3 +76,12 @@ form.onsubmit = async event => {
     submit.disabled = email.disabled = consent.disabled = false;
   }
 };
+
+function trackGoal(name) {
+  try {
+    window.ym?.(115101085, 'reachGoal', name);
+  } catch {
+    // Ошибка аналитики не должна мешать подписке или переходу.
+  }
+}
+document.querySelector('.telegram').addEventListener('click', () => trackGoal('telegram_click'));
