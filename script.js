@@ -55,12 +55,15 @@ form.onsubmit = async event => {
   const tags = new URLSearchParams(location.search);
   const source = (tags.get('utm_source') || '').toLowerCase();
   const medium = (tags.get('utm_medium') || '').toLowerCase();
-  data.set('utm_source', source === 'vk' || source === 'yandex' ? source : 'unknown');
+  const isVK = source === 'vk' || source === 'vk_ads';
+  data.set('utm_source', isVK || source === 'yandex' ? source : 'unknown');
   data.set('utm_medium', medium === 'cpc' ? 'cpc' : 'other');
-  data.set('ad_channel', medium === 'cpc' && source === 'vk' ? 'ВК Реклама' :
+  data.set('ad_channel', medium === 'cpc' && isVK ? 'ВК Реклама' :
     medium === 'cpc' && source === 'yandex' ? 'Яндекс Директ' : 'Другой или без метки');
   const campaign = tags.get('utm_campaign');
   if (campaign && /^[а-яёa-z0-9_-]{1,100}$/i.test(campaign)) data.set('utm_campaign', campaign);
+  const banner = tags.get('utm_content');
+  if (isVK && banner && /^[0-9]{1,30}$/.test(banner)) data.set('utm_content', banner);
   const title = submit.textContent;
   submit.disabled = email.disabled = consent.disabled = true;
   submit.textContent = 'Отправляем…';
@@ -90,7 +93,7 @@ form.onsubmit = async event => {
 function trackGoal(name) {
   if (name === 'email_submit') {
     try {
-      window._tmr?.push({id: '3829333', type: 'reachGoal', goal: name});
+      window._tmr?.push({id: '3829440', type: 'reachGoal', goal: name});
     } catch {
       // Сбой пикселя не влияет на Метрику и подтверждение подписки.
     }
