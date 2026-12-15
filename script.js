@@ -88,6 +88,13 @@ form.onsubmit = async event => {
 };
 
 function trackGoal(name) {
+  if (name === 'email_submit') {
+    try {
+      window._tmr?.push({id: '3829326', type: 'reachGoal', goal: name});
+    } catch {
+      // Сбой пикселя не влияет на Метрику и подтверждение подписки.
+    }
+  }
   try {
     window.ym?.(115101085, 'reachGoal', name);
   } catch {
