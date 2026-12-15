@@ -51,6 +51,16 @@ form.onsubmit = async event => {
     return;
   }
   const data = new FormData(form);
+  // Учитываем только рекламные метки текущего перехода.
+  const tags = new URLSearchParams(location.search);
+  const source = (tags.get('utm_source') || '').toLowerCase();
+  const medium = (tags.get('utm_medium') || '').toLowerCase();
+  data.set('utm_source', source === 'vk' || source === 'yandex' ? source : 'unknown');
+  data.set('utm_medium', medium === 'cpc' ? 'cpc' : 'other');
+  data.set('ad_channel', medium === 'cpc' && source === 'vk' ? 'ВК Реклама' :
+    medium === 'cpc' && source === 'yandex' ? 'Яндекс Директ' : 'Другой или без метки');
+  const campaign = tags.get('utm_campaign');
+  if (campaign && /^[а-яёa-z0-9_-]{1,100}$/i.test(campaign)) data.set('utm_campaign', campaign);
   const title = submit.textContent;
   submit.disabled = email.disabled = consent.disabled = true;
   submit.textContent = 'Отправляем…';
