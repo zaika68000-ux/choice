@@ -80,7 +80,7 @@ form.onsubmit = async event => {
     form.reset();
     trackGoal("email_submit");
     message.className = 'success';
-    message.textContent = 'Спасибо! Сообщим тебе, когда ЧОЙСИ станет доступен';
+    message.textContent = 'Спасибо! Сообщим тебе, когда Чойси станет доступен';
   } catch {
     message.textContent = 'Не удалось отправить заявку. Попробуй ещё раз';
   } finally {
